@@ -35,7 +35,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "scriptUrl",
         "displayName": "Banner script URL",
         "simpleValueType": true,
-        "defaultValue": "https://cdn.jsdelivr.net/gh/hortobagyipeti/consent-banner-multilang@78c06c174e2bb07ffe656b34cfa8e51d7d1217e3/cmp-multilang.min.js",
+        "defaultValue": "https://cdn.jsdelivr.net/gh/hortobagyipeti/consent-banner-multilang@7c97a143db5d4a63db63ca90f2b17b58b6d38702/cmp-multilang.min.js",
         "valueValidators": [
           {
             "type": "NON_EMPTY"
@@ -80,6 +80,36 @@ ___TEMPLATE_PARAMETERS___
           }
         ],
         "help": "The language is detected from the <html lang> attribute, then from a /de/, /en/ or /hu/ URL prefix."
+      }
+    ]
+  },
+  {
+    "type": "GROUP",
+    "name": "revisitLinkGroup",
+    "displayName": "\"Cookie settings\" link (HTML to copy)",
+    "groupStyle": "ZIPPY_OPEN",
+    "subParams": [
+      {
+        "type": "TEXT",
+        "name": "revisitLinkEn",
+        "displayName": "English - copy this into your footer",
+        "simpleValueType": true,
+        "defaultValue": "<a href=\"#\" onclick=\"ConsentBanner.revisitConsent(); return false;\">Cookie settings</a>",
+        "help": "Lets visitors reopen the banner and change their choice. Editing this field changes nothing on the site. If you change \"API Object Name\", replace ConsentBanner in the code too."
+      },
+      {
+        "type": "TEXT",
+        "name": "revisitLinkDe",
+        "displayName": "German - copy this into your footer",
+        "simpleValueType": true,
+        "defaultValue": "<a href=\"#\" onclick=\"ConsentBanner.revisitConsent(); return false;\">Cookie-Einstellungen</a>"
+      },
+      {
+        "type": "TEXT",
+        "name": "revisitLinkHu",
+        "displayName": "Hungarian - copy this into your footer",
+        "simpleValueType": true,
+        "defaultValue": "<a href=\"#\" onclick=\"ConsentBanner.revisitConsent(); return false;\">Cookie-beállítások</a>"
       }
     ]
   },
@@ -502,6 +532,398 @@ ___TEMPLATE_PARAMETERS___
         "help": "When 'true', ad click info is passed through URL parameters. When consent is given, this is set to 'false'. 'Not Set' means no command is sent."
       }
     ]
+  },
+  {
+    "type": "GROUP",
+    "name": "vendorGroup",
+    "displayName": "Other tracking tools",
+    "groupStyle": "ZIPPY_OPEN",
+    "subParams": [
+      {
+        "type": "CHECKBOX",
+        "name": "metaPixel",
+        "checkboxText": "Meta (Facebook) Pixel - follows \"Marketing\"",
+        "simpleValueType": true,
+        "help": "The Pixel stays paused until the visitor accepts marketing. A Pixel hard-coded in the page before GTM is not held back."
+      },
+      {
+        "type": "CHECKBOX",
+        "name": "microsoftUet",
+        "checkboxText": "Microsoft Ads (UET) - follows \"Marketing\"",
+        "simpleValueType": true
+      },
+      {
+        "type": "CHECKBOX",
+        "name": "clarity",
+        "checkboxText": "Microsoft Clarity - follows \"Statistics\" and \"Marketing\"",
+        "simpleValueType": true
+      }
+    ]
+  },
+  {
+    "type": "GROUP",
+    "name": "textGroup",
+    "displayName": "Banner texts",
+    "groupStyle": "ZIPPY_CLOSED",
+    "subParams": [
+      {
+        "type": "GROUP",
+        "name": "text_en",
+        "displayName": "English",
+        "groupStyle": "ZIPPY_CLOSED",
+        "subParams": [
+          {
+            "type": "TEXT",
+            "name": "tx_en_t",
+            "displayName": "Title",
+            "simpleValueType": true,
+            "defaultValue": "This website uses cookies."
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_en_d",
+            "displayName": "Description (with your privacy policy link)",
+            "simpleValueType": true,
+            "defaultValue": "We use cookies to enhance your browsing experience, show personalised ads or content, and analyse our traffic. By clicking \"Accept all\", you also consent to the use of cookies that give you the best possible browsing experience. You can find more information in our <a href=\"{PP_URL}\" target=\"_blank\">privacy policy</a> and in the <a href=\"https://business.safety.google/privacy/\" target=\"_blank\">Google Privacy Policy</a>.",
+            "lineCount": 6,
+            "help": "Keep {PP_URL} inside the link: it becomes your privacy policy URL.",
+            "enablingConditions": [
+              {
+                "paramName": "showOwnPrivacyPolicy",
+                "paramValue": true,
+                "type": "EQUALS"
+              }
+            ]
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_en_d2",
+            "displayName": "Description (without your own link)",
+            "simpleValueType": true,
+            "defaultValue": "We use cookies to enhance your browsing experience, show personalised ads or content, and analyse our traffic. By clicking \"Accept all\", you also consent to the use of cookies that give you the best possible browsing experience. You can find more information in the <a href=\"https://business.safety.google/privacy/\" target=\"_blank\">Google Privacy Policy</a>.",
+            "lineCount": 6,
+            "enablingConditions": [
+              {
+                "paramName": "showOwnPrivacyPolicy",
+                "paramValue": false,
+                "type": "EQUALS"
+              }
+            ]
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_en_aa",
+            "displayName": "Button: accept all",
+            "simpleValueType": true,
+            "defaultValue": "Accept all"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_en_c",
+            "displayName": "Button: customise",
+            "simpleValueType": true,
+            "defaultValue": "Customise"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_en_os",
+            "displayName": "Button: save selection",
+            "simpleValueType": true,
+            "defaultValue": "Save selection"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_en_ra",
+            "displayName": "Button: reject all",
+            "simpleValueType": true,
+            "defaultValue": "Reject all"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_en_n",
+            "displayName": "Category: necessary",
+            "simpleValueType": true,
+            "defaultValue": "Necessary"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_en_nd",
+            "displayName": "Necessary - description",
+            "simpleValueType": true,
+            "defaultValue": "Necessary cookies help make a website usable by enabling basic functions such as page navigation and access to secure areas of the website. The website cannot function properly without these cookies.",
+            "lineCount": 4
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_en_a",
+            "displayName": "Category: statistics",
+            "simpleValueType": true,
+            "defaultValue": "Statistics"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_en_ad",
+            "displayName": "Statistics - description",
+            "simpleValueType": true,
+            "defaultValue": "Statistics cookies help website owners understand how visitors interact with websites by collecting and reporting information anonymously.",
+            "lineCount": 4
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_en_m",
+            "displayName": "Category: marketing",
+            "simpleValueType": true,
+            "defaultValue": "Marketing"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_en_md",
+            "displayName": "Marketing - description",
+            "simpleValueType": true,
+            "defaultValue": "Marketing cookies are used to track visitors across websites. The aim is to display ads that are relevant and engaging for the individual user, and to analyse the effectiveness of advertising campaigns.",
+            "lineCount": 4
+          }
+        ]
+      },
+      {
+        "type": "GROUP",
+        "name": "text_de",
+        "displayName": "German",
+        "groupStyle": "ZIPPY_CLOSED",
+        "subParams": [
+          {
+            "type": "TEXT",
+            "name": "tx_de_t",
+            "displayName": "Title",
+            "simpleValueType": true,
+            "defaultValue": "Diese Website verwendet Cookies."
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_de_d",
+            "displayName": "Description (with your privacy policy link)",
+            "simpleValueType": true,
+            "defaultValue": "Wir verwenden Cookies, um Ihr Surf-Erlebnis zu verbessern, personalisierte Anzeigen oder Inhalte anzuzeigen und den Datenverkehr zu analysieren. Mit einem Klick auf „Alle akzeptieren“ stimmen Sie auch der Verwendung von Cookies zu, die Ihnen das bestmögliche Surf-Erlebnis bieten. Weitere Informationen finden Sie in unserer <a href=\"{PP_URL}\" target=\"_blank\">Datenschutzerklärung</a> und in den <a href=\"https://business.safety.google/privacy/\" target=\"_blank\">Datenschutzbestimmungen von Google</a>.",
+            "lineCount": 6,
+            "help": "Keep {PP_URL} inside the link: it becomes your privacy policy URL.",
+            "enablingConditions": [
+              {
+                "paramName": "showOwnPrivacyPolicy",
+                "paramValue": true,
+                "type": "EQUALS"
+              }
+            ]
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_de_d2",
+            "displayName": "Description (without your own link)",
+            "simpleValueType": true,
+            "defaultValue": "Wir verwenden Cookies, um Ihr Surf-Erlebnis zu verbessern, personalisierte Anzeigen oder Inhalte anzuzeigen und den Datenverkehr zu analysieren. Mit einem Klick auf „Alle akzeptieren“ stimmen Sie auch der Verwendung von Cookies zu, die Ihnen das bestmögliche Surf-Erlebnis bieten. Weitere Informationen finden Sie in den <a href=\"https://business.safety.google/privacy/\" target=\"_blank\">Datenschutzbestimmungen von Google</a>.",
+            "lineCount": 6,
+            "enablingConditions": [
+              {
+                "paramName": "showOwnPrivacyPolicy",
+                "paramValue": false,
+                "type": "EQUALS"
+              }
+            ]
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_de_aa",
+            "displayName": "Button: accept all",
+            "simpleValueType": true,
+            "defaultValue": "Alle akzeptieren"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_de_c",
+            "displayName": "Button: customise",
+            "simpleValueType": true,
+            "defaultValue": "Anpassen"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_de_os",
+            "displayName": "Button: save selection",
+            "simpleValueType": true,
+            "defaultValue": "Auswahl speichern"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_de_ra",
+            "displayName": "Button: reject all",
+            "simpleValueType": true,
+            "defaultValue": "Alle ablehnen"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_de_n",
+            "displayName": "Category: necessary",
+            "simpleValueType": true,
+            "defaultValue": "Notwendig"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_de_nd",
+            "displayName": "Necessary - description",
+            "simpleValueType": true,
+            "defaultValue": "Notwendige Cookies helfen dabei, eine Website nutzbar zu machen, indem sie Grundfunktionen wie Seitennavigation und den Zugriff auf sichere Bereiche der Website ermöglichen. Die Website kann ohne diese Cookies nicht richtig funktionieren.",
+            "lineCount": 4
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_de_a",
+            "displayName": "Category: statistics",
+            "simpleValueType": true,
+            "defaultValue": "Statistik"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_de_ad",
+            "displayName": "Statistics - description",
+            "simpleValueType": true,
+            "defaultValue": "Statistik-Cookies helfen Website-Betreibern zu verstehen, wie Besucher mit Websites interagieren, indem Informationen anonym gesammelt und gemeldet werden.",
+            "lineCount": 4
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_de_m",
+            "displayName": "Category: marketing",
+            "simpleValueType": true,
+            "defaultValue": "Marketing"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_de_md",
+            "displayName": "Marketing - description",
+            "simpleValueType": true,
+            "defaultValue": "Marketing-Cookies werden verwendet, um Besucher über Websites hinweg zu verfolgen. Ziel ist es, Anzeigen zu schalten, die für den einzelnen Nutzer relevant und ansprechend sind, und die Wirksamkeit von Werbekampagnen zu analysieren.",
+            "lineCount": 4
+          }
+        ]
+      },
+      {
+        "type": "GROUP",
+        "name": "text_hu",
+        "displayName": "Hungarian",
+        "groupStyle": "ZIPPY_CLOSED",
+        "subParams": [
+          {
+            "type": "TEXT",
+            "name": "tx_hu_t",
+            "displayName": "Title",
+            "simpleValueType": true,
+            "defaultValue": "Ez a weboldal sütiket használ."
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_hu_d",
+            "displayName": "Description (with your privacy policy link)",
+            "simpleValueType": true,
+            "defaultValue": "A böngészési élmény fokozása, a személyre szabott hirdetések vagy tartalmak megjelenítése, valamint a forgalom elemzése érdekében sütiket (cookie) használunk. A \"Minden elfogadása\" gombra kattintva hozzájárulhat a legjobb böngészési élményt biztosító sütik használatához is. További információt az <a href=\"{PP_URL}\" target=\"_blank\">adatvédelmi nyilatkozatunkban</a> és a <a href=\"https://business.safety.google/privacy/\" target=\"_blank\">Google adatvédelmi szabályzatában</a> talál.",
+            "lineCount": 6,
+            "help": "Keep {PP_URL} inside the link: it becomes your privacy policy URL.",
+            "enablingConditions": [
+              {
+                "paramName": "showOwnPrivacyPolicy",
+                "paramValue": true,
+                "type": "EQUALS"
+              }
+            ]
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_hu_d2",
+            "displayName": "Description (without your own link)",
+            "simpleValueType": true,
+            "defaultValue": "A böngészési élmény fokozása, a személyre szabott hirdetések vagy tartalmak megjelenítése, valamint a forgalom elemzése érdekében sütiket (cookie) használunk. A \"Minden elfogadása\" gombra kattintva hozzájárulhat a legjobb böngészési élményt biztosító sütik használatához is. További információt a <a href=\"https://business.safety.google/privacy/\" target=\"_blank\">Google adatvédelmi szabályzatában</a> talál.",
+            "lineCount": 6,
+            "enablingConditions": [
+              {
+                "paramName": "showOwnPrivacyPolicy",
+                "paramValue": false,
+                "type": "EQUALS"
+              }
+            ]
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_hu_aa",
+            "displayName": "Button: accept all",
+            "simpleValueType": true,
+            "defaultValue": "Minden elfogadása"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_hu_c",
+            "displayName": "Button: customise",
+            "simpleValueType": true,
+            "defaultValue": "Testreszabás"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_hu_os",
+            "displayName": "Button: save selection",
+            "simpleValueType": true,
+            "defaultValue": "Csak kiválasztottak"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_hu_ra",
+            "displayName": "Button: reject all",
+            "simpleValueType": true,
+            "defaultValue": "Minden elutasítása"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_hu_n",
+            "displayName": "Category: necessary",
+            "simpleValueType": true,
+            "defaultValue": "Kötelező"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_hu_nd",
+            "displayName": "Necessary - description",
+            "simpleValueType": true,
+            "defaultValue": "A kötelező sütik segítenek használhatóvá tenni a weboldalunkat azáltal, hogy engedélyeznek olyan alapvető funkciókat, mint az oldalon való navigáció és a weboldal biztonságos területeihez való hozzáférés. A weboldal ezen sütik nélkül nem tud megfelelően működni.",
+            "lineCount": 4
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_hu_a",
+            "displayName": "Category: statistics",
+            "simpleValueType": true,
+            "defaultValue": "Statisztikai"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_hu_ad",
+            "displayName": "Statistics - description",
+            "simpleValueType": true,
+            "defaultValue": "Az adatok névtelen formában való gyűjtésén és jelentésén keresztül a statisztikai sütik segítenek a weboldal tulajdonosának abban, hogy megértse, hogyan lépnek interakcióba a látogatók a weboldallal.",
+            "lineCount": 4
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_hu_m",
+            "displayName": "Category: marketing",
+            "simpleValueType": true,
+            "defaultValue": "Marketing"
+          },
+          {
+            "type": "TEXT",
+            "name": "tx_hu_md",
+            "displayName": "Marketing - description",
+            "simpleValueType": true,
+            "defaultValue": "A hirdetési sütik segítségével a látogatóknak a korábban meglátogatott oldalak alapján személyre szabott hirdetések jeleníthetők meg, és elemezhető a hirdetési kampányok hatékonysága.",
+            "lineCount": 4
+          }
+        ]
+      }
+    ]
   }
 ]
 
@@ -517,6 +939,11 @@ const gtagSet = require('gtagSet');
 const setInWindow = require('setInWindow');
 const injectScript = require('injectScript');
 const decodeUriComponent = require('decodeUriComponent');
+const copyFromWindow = require('copyFromWindow');
+const callInWindow = require('callInWindow');
+const aliasInWindow = require('aliasInWindow');
+const createQueue = require('createQueue');
+const createArgumentsQueue = require('createArgumentsQueue');
 
 var colorMode = data.colorMode || 'solid';
 var primaryColor = data.primaryColor || '#1F2937';
@@ -566,7 +993,7 @@ if (urlPassthrough !== 'notset') {
   gtagSet('url_passthrough', urlPassthrough === 'true');
 }
 
-var cookieName = 'datacrew-consent';
+var cookieName = 'cmp-consent';
 var existingConsent = getCookieValues(cookieName);
 if (existingConsent && existingConsent.length > 0) {
   var cookieValue = decodeUriComponent(existingConsent[0]);
@@ -604,6 +1031,52 @@ var config = {
   xdh: crossDomainHosts,
   int: 'none'
 };
+
+// Other tools: set their consent state now, before their own tags fire
+var stored = existingConsent && existingConsent.length > 0 ? decodeUriComponent(existingConsent[0]) : '';
+var adState = stored.indexOf('marketing') > -1 ? 'granted' : 'denied';
+var statState = stored.indexOf('statistics') > -1 ? 'granted' : 'denied';
+
+if (data.metaPixel) {
+  if (!copyFromWindow('fbq')) {
+    setInWindow('fbq', function() {
+      if (copyFromWindow('fbq.callMethod.apply')) {
+        callInWindow('fbq.callMethod.apply', null, arguments);
+      } else {
+        callInWindow('fbq.queue.push', arguments);
+      }
+    });
+    aliasInWindow('_fbq', 'fbq');
+    createQueue('fbq.queue');
+  }
+  callInWindow('fbq', 'consent', adState === 'granted' ? 'grant' : 'revoke');
+}
+
+if (data.microsoftUet) {
+  createQueue('uetq');
+  callInWindow('uetq.push', 'consent', 'default', {'ad_storage': 'denied'});
+  if (adState === 'granted') {
+    callInWindow('uetq.push', 'consent', 'update', {'ad_storage': 'granted'});
+  }
+}
+
+if (data.clarity) {
+  createArgumentsQueue('clarity', 'clarity.q');
+  callInWindow('clarity', 'consentv2', {'ad_Storage': adState, 'analytics_Storage': statState});
+}
+
+// Edited banner texts
+var texts = {};
+['en', 'de', 'hu'].forEach(function(lang) {
+  texts[lang] = {};
+  ['t', 'd', 'd2', 'aa', 'c', 'os', 'ra', 'n', 'nd', 'a', 'ad', 'm', 'md'].forEach(function(key) {
+    texts[lang][key] = data['tx_' + lang + '_' + key] || '';
+  });
+});
+config.tx = texts;
+config.vm = data.metaPixel === true;
+config.vu = data.microsoftUet === true;
+config.vc = data.clarity === true;
 
 setInWindow('__dcCmpConfig', config, true);
 
@@ -762,6 +1235,357 @@ ___WEB_PERMISSIONS___
                     "boolean": false
                   }
                 ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "fbq"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "_fbq"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "fbq.queue"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "fbq.queue.push"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "fbq.callMethod.apply"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "uetq"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "uetq.push"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "clarity"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "clarity.q"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  }
+                ]
               }
             ]
           }
@@ -787,7 +1611,7 @@ ___WEB_PERMISSIONS___
             "listItem": [
               {
                 "type": 1,
-                "string": "https://*/*"
+                "string": "https://cdn.jsdelivr.net/*"
               }
             ]
           }
