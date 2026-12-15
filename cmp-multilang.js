@@ -29,7 +29,7 @@
     // ===========================================
 
     var config = window.__dcCmpConfig;
-    var cookieName = "datacrew-consent";
+    var cookieName = "cmp-consent";
 
     // ===========================================
     // TRANSLATIONS (German, English, Hungarian)
@@ -119,7 +119,8 @@
     }
 
     function t(key) {
-        return translations[state.l][key] || key;
+        var custom = config.tx && config.tx[state.l] && config.tx[state.l][key];
+        return custom || translations[state.l][key] || key;
     }
 
     function getPrivacyPolicyUrl() {
@@ -388,7 +389,47 @@
     // CONSENT EVENT HANDLING
     // ===========================================
 
+    // Meta Pixel, Microsoft UET and Clarity (each enabled in the GTM tag)
+    function applyVendors(consent) {
+        var ad = consent.ad_storage;
+
+        if (config.vm) {
+            if (!window.fbq) {
+                var n = window.fbq = function() {
+                    if (n.callMethod) n.callMethod.apply(n, arguments);
+                    else n.queue.push(arguments);
+                };
+                window._fbq = window._fbq || n;
+                n.push = n;
+                n.loaded = true;
+                n.version = "2.0";
+                n.queue = [];
+            }
+            window.fbq("consent", ad === "granted" ? "grant" : "revoke");
+            // The standard Pixel base code skips loading when fbq already exists
+            if (ad === "granted" && !window.fbq.callMethod && !document.querySelector('script[src*="fbevents.js"]')) {
+                var script = document.createElement("script");
+                script.async = true;
+                script.src = "https://connect.facebook.net/en_US/fbevents.js";
+                document.head.appendChild(script);
+            }
+        }
+
+        if (config.vu) {
+            window.uetq = window.uetq || [];
+            window.uetq.push("consent", "update", { ad_storage: ad });
+        }
+
+        if (config.vc) {
+            window.clarity = window.clarity || function() {
+                (window.clarity.q = window.clarity.q || []).push(arguments);
+            };
+            window.clarity("consentv2", { ad_Storage: ad, analytics_Storage: consent.analytics_storage });
+        }
+    }
+
     function pushConsentEvent(consentState, isFirst) {
+        applyVendors(consentState);
         window.dataLayer = window.dataLayer || [];
 
         if (config.fcu && isFirst) {
@@ -759,6 +800,7 @@
 
         clearConsent: function() {
             deleteCookie(cookieName);
+            applyVendors({ ad_storage: "denied", analytics_storage: "denied" });
             state.ac = 0;
             state.mc = 0;
             state.rv = 0;
